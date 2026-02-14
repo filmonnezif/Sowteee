@@ -1,0 +1,43 @@
+{
+  "name": "Sowtee - Nuxt3 + FastAPI",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "editor.formatOnSave": true,
+        "files.watcherExclude": {
+          "**/node_modules/**": true,
+          "**/.git/**": true,
+          "**/dist/**": true,
+          "**/.nuxt/**": true,
+          "**/__pycache__/**": true
+        },
+        "search.exclude": {
+          "**/node_modules": true,
+          "**/.nuxt": true,
+          "**/dist": true
+        },
+        "typescript.tsserver.maxTsServerMemory": 2048
+      },
+      "extensions": [
+        "Vue.volar",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/postCreate.sh",
+  "remoteUser": "vscode",
+  "mounts": [
+    "source=sowtee-pnpm-store,target=/home/vscode/.local/share/pnpm,type=volume",
+    "source=sowtee-uv-cache,target=/home/vscode/.cache/uv,type=volume"
+  ],
+  "remoteEnv": {
+    "PNPM_HOME": "/home/vscode/.local/share/pnpm"
+  }
+}

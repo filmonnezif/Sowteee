@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+
+# Node
+node_modules/
+.nuxt/
+.output/
+
+# Local data and logs
+backend/data/chroma/
+backend/data/logs/
+backend/data/learning/
+backend/data/profiles/
+
+# OS/Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Env
+.env
+.env.*
+!.env.example
